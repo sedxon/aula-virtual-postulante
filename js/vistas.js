@@ -237,10 +237,10 @@ function secDatos(p) {
 // ------------------------------------------------------------------ inicio de sesión
 function vistaLogin() {
   return `<div class="lg">
-    <img class="lg-fondo" src="img/fondo-login.svg?v=12" alt="" aria-hidden="true">
+    <img class="lg-fondo" src="img/fondo-login.svg?v=13" alt="" aria-hidden="true">
     <div class="lg-col">
       <form class="lg-card" data-form="login" autocomplete="off">
-        <div class="lg-head"><img class="lg-logo" src="img/logo-unam-login.png?v=12" alt="UNAM">
+        <div class="lg-head"><img class="lg-logo" src="img/logo-unam-login.png?v=13" alt="UNAM">
           <small>Universidad Nacional de Moquegua</small>
           <h1>Aula Virtual del Postulante</h1>
           <span class="lg-sede">CEPRE UNAM · Filial Ilo</span></div>
@@ -342,7 +342,7 @@ document.addEventListener("click", (ev) => {
   else if (act === "lg-cerrar") { if (ev.target.classList.contains("lg-modal") || ev.target.closest(".lg-x")) renderLogin(false); return; }
   else if (act === "fill") { ui.lgU = v; ui.lgErr = ""; render(); const c = document.querySelector('input[name="c"]'); if (c) { c.value = S.cuentas.find((x) => x.usuario === v).clave; c.focus(); } return; }
   else if (act === "logout") { S.sesion = null; ui.lgErr = ""; ui.telefono = false; }
-  else if (act === "demo-off" || act === "demo-on") { const off = act === "demo-off"; document.body.classList.toggle("demo-off", off); try { localStorage.setItem("cepre-demo-off", off ? "1" : ""); } catch (e) { /* sin almacenamiento */ } return; }
+  else if (act === "demo-off" || act === "demo-on") { document.body.classList.toggle("demo-abierta", act === "demo-on" && !document.body.classList.contains("demo-abierta")); return; }
   else if (act === "finde") {
     const r = avanzarFinde(false);
     if (!r) { toast("Ya terminó la Fase I: no quedan fines de semana por simular."); return; }
@@ -372,7 +372,6 @@ document.addEventListener("input", (ev) => {
 });
 if (!cargar()) nuevoEstado();
 if (MODO_DEMO) document.body.classList.add("con-demo");
-try { if (localStorage.getItem("cepre-demo-off")) document.body.classList.add("demo-off"); } catch (e) { /* sin almacenamiento */ }
 // Enlaces directos (después de ingresar): #cursos, #horarios, #asistencia, #avisos, #datos
 (function () {
   const sec = decodeURIComponent(location.hash.slice(1)).split("/").pop();
