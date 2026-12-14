@@ -165,6 +165,8 @@ function nuevoEstado() {
 }
 // Accesos de prueba: tres postulantes ficticios que muestran los tres estados (RN-003 a RN-005).
 const CLAVE_DEMO = "cepre2027";
+// Los controles de la demo y los accesos de prueba solo aparecen con ?demo en la dirección.
+const MODO_DEMO = new URLSearchParams(location.search).has("demo");
 function crearCuentas() {
   const ps = S.postulantes, est = (p) => estadoDe(pctF(p));
   const justif = P(ui.postulanteId);

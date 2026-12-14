@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 600" role="img" aria-label="Calendario, horario, reloj y reloj de arena">
+  <defs>
+    <linearGradient id="pant" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3f2fd"/><stop offset="1" stop-color="#bbdefb"/></linearGradient>
+    <linearGradient id="marco" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1e88e5"/><stop offset="1" stop-color="#1565c0"/></linearGradient>
+    <linearGradient id="arena" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd54f"/><stop offset="1" stop-color="#f9a825"/></linearGradient>
+  </defs>
+
+  <!-- sombras en el piso -->
+  <ellipse cx="380" cy="545" rx="270" ry="34" fill="#e8eef8"/>
+  <ellipse cx="560" cy="548" rx="80" ry="16" fill="#dde6f3"/>
+
+  <!-- pizarra con el horario (sábado y domingo) -->
+  <g transform="translate(230 70) skewY(26)">
+    <rect x="0" y="0" width="330" height="250" rx="18" fill="url(#marco)"/>
+    <rect x="14" y="14" width="302" height="222" rx="8" fill="url(#pant)"/>
+    <rect x="14" y="14" width="302" height="30" rx="8" fill="#1565c0"/>
+    <circle cx="276" cy="29" r="5" fill="#26a69a"/><circle cx="291" cy="29" r="5" fill="#ec407a"/><circle cx="306" cy="29" r="5" fill="#fbc02d"/>
+    <g fill="#ffffff" stroke="#90caf9" stroke-width="1.5">
+      <rect x="26" y="56" width="62" height="30"/><rect x="88" y="56" width="62" height="30"/><rect x="150" y="56" width="62" height="30"/><rect x="212" y="56" width="62" height="30"/>
+      <rect x="26" y="86" width="62" height="30"/><rect x="88" y="86" width="62" height="30"/><rect x="150" y="86" width="62" height="30"/><rect x="212" y="86" width="62" height="30"/>
+      <rect x="26" y="116" width="62" height="30"/><rect x="88" y="116" width="62" height="30"/><rect x="150" y="116" width="62" height="30"/><rect x="212" y="116" width="62" height="30"/>
+      <rect x="26" y="146" width="62" height="30"/><rect x="88" y="146" width="62" height="30"/><rect x="150" y="146" width="62" height="30"/><rect x="212" y="146" width="62" height="30"/>
+      <rect x="26" y="176" width="62" height="30"/><rect x="88" y="176" width="62" height="30"/><rect x="150" y="176" width="62" height="30"/><rect x="212" y="176" width="62" height="30"/>
+    </g>
+    <rect x="27" y="87" width="60" height="28" fill="#80cbc4"/>
+    <rect x="151" y="117" width="60" height="28" fill="#ffe082"/>
+    <rect x="89" y="147" width="60" height="28" fill="#f48fb1"/>
+    <rect x="213" y="177" width="60" height="28" fill="#80cbc4"/>
+    <rect x="27" y="177" width="60" height="28" fill="#90caf9"/>
+    <!-- tarjeta de alerta sobre la pizarra -->
+    <rect x="196" y="96" width="150" height="70" rx="8" fill="#1e88e5"/>
+    <rect x="196" y="96" width="34" height="70" rx="8" fill="#fbc02d"/>
+    <path d="M213 116l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#fff"/>
+    <rect x="240" y="110" width="92" height="7" rx="3" fill="#fff"/>
+    <rect x="240" y="124" width="74" height="7" rx="3" fill="#bbdefb"/>
+    <rect x="240" y="138" width="84" height="7" rx="3" fill="#fbc02d"/>
+    <rect x="240" y="152" width="60" height="5" rx="2" fill="#bbdefb"/>
+  </g>
+
+  <!-- fichas de verificación -->
+  <g transform="translate(590 150) skewY(-26)">
+    <rect x="0" y="0" width="52" height="52" rx="8" fill="#26a69a"/>
+    <circle cx="26" cy="26" r="15" fill="none" stroke="#fff" stroke-width="4"/><path d="M26 17v10l7 4" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <rect x="0" y="60" width="52" height="52" rx="8" fill="#2bbbad"/>
+    <path d="M18 98V72M18 74h18l-5 7 5 7H18" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="0" y="120" width="52" height="52" rx="8" fill="#26a69a"/>
+    <path d="M13 146l9 9 18-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M660 140c18 20 18 70 4 96" fill="none" stroke="#26a69a" stroke-width="3" stroke-dasharray="7 7"/>
+
+  <!-- calendario de escritorio -->
+  <g transform="translate(150 230)">
+    <path d="M10 70 L130 140 L130 290 L10 220z" fill="#1565c0"/>
+    <path d="M0 40 L120 110 L120 250 L0 180z" fill="#ffffff" stroke="#90caf9" stroke-width="2"/>
+    <path d="M0 40 L120 110 L120 140 L0 70z" fill="#ec407a"/>
+    <g fill="#e3f2fd" stroke="#90caf9">
+      <path d="M12 86l20 12v18l-20-12z"/><path d="M38 101l20 12v18l-20-12z"/><path d="M64 116l20 12v18l-20-12z"/><path d="M90 131l20 12v18l-20-12z"/>
+      <path d="M12 112l20 12v18l-20-12z"/><path d="M38 127l20 12v18l-20-12z"/><path d="M64 142l20 12v18l-20-12z"/><path d="M90 157l20 12v18l-20-12z"/>
+      <path d="M12 138l20 12v18l-20-12z"/><path d="M38 153l20 12v18l-20-12z"/><path d="M64 168l20 12v18l-20-12z" fill="#f48fb1"/><path d="M90 183l20 12v18l-20-12z"/>
+    </g>
+    <rect x="-30" y="-60" width="100" height="120" rx="12" fill="#ffffff" stroke="#bbdefb" stroke-width="3" transform="skewY(30)"/>
+    <rect x="-30" y="-60" width="100" height="30" rx="12" fill="#ec407a" transform="skewY(30)"/>
+    <circle cx="-8" cy="-48" r="6" fill="#fff"/><circle cx="48" cy="-16" r="6" fill="#fff"/>
+    <text x="-22" y="20" font-family="Roboto, Arial, sans-serif" font-weight="900" font-size="58" fill="#1e88e5" transform="skewY(30)">25</text>
+  </g>
+
+  <!-- reloj de arena -->
+  <g transform="translate(70 360)">
+    <ellipse cx="40" cy="8" rx="42" ry="14" fill="#1e88e5"/>
+    <path d="M8 14 C8 60 36 70 36 92 C36 114 8 124 8 168 L72 168 C72 124 44 114 44 92 C44 70 72 60 72 14z" fill="#e3f2fd" stroke="#90caf9" stroke-width="3"/>
+    <path d="M20 40 C24 64 38 74 40 90 C42 74 56 64 60 40z" fill="url(#arena)"/>
+    <path d="M14 160 C22 130 36 124 40 110 C44 124 58 130 66 160z" fill="url(#arena)"/>
+    <ellipse cx="40" cy="172" rx="42" ry="14" fill="#1565c0"/>
+    <path d="M-18 40c-12 30 0 70 18 90" fill="none" stroke="#26a69a" stroke-width="3" stroke-dasharray="7 7"/>
+  </g>
+
+  <!-- despertador -->
+  <g transform="translate(470 390)">
+    <circle cx="20" cy="10" r="26" fill="#90caf9"/><circle cx="130" cy="10" r="26" fill="#90caf9"/>
+    <path d="M40 140l-14 26M110 140l14 26" stroke="#0d47a1" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="75" cy="80" r="76" fill="#1e88e5"/>
+    <circle cx="75" cy="80" r="62" fill="#ffffff"/>
+    <g stroke="#1565c0" stroke-width="4" stroke-linecap="round">
+      <path d="M75 26v8M75 126v8M21 80h8M121 80h8M48 33l4 7M98 120l4 7M28 53l7 4M115 103l7 4M102 33l-4 7M52 120l-4 7M122 53l-7 4M35 103l-7 4"/>
+    </g>
+    <path d="M75 80V40" stroke="#0d47a1" stroke-width="5" stroke-linecap="round"/>
+    <path d="M75 80l30 28" stroke="#0d47a1" stroke-width="4" stroke-linecap="round"/>
+    <path d="M75 80L40 98" stroke="#ec407a" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="75" cy="80" r="6" fill="#ec407a"/>
+  </g>
+
+  <!-- clips -->
+  <g fill="none" stroke="#1e88e5" stroke-width="5" stroke-linecap="round">
+    <path d="M300 560 l60 -24 a10 10 0 0 0 -8 -18 l-62 26 a6 6 0 0 0 5 11 l52 -21"/>
+    <path d="M390 540 l52 -20 a10 10 0 0 0 -8 -18 l-54 22 a6 6 0 0 0 5 11 l44 -18"/>
+  </g>
+</svg>

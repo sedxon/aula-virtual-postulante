@@ -142,7 +142,7 @@ function secHorarios(p) {
   <label class="tgl"><input type="checkbox" data-in="verAsisHorario" ${ui.verAsisHorario ? "checked" : ""}> Ver en el horario mi asistencia del último fin de semana (${fmt(sabado(S.finde))}) ${nuevoMini}</label>
   <div class="hor-wrap"><table class="horario"><thead><tr><th colspan="8" class="hor-cap">Horarios</th></tr>
     <tr><th class="hh">Horas/Dias</th>${dias.map((d) => `<th>${d}</th>`).join("")}</tr></thead><tbody>${filas.join("")}</tbody></table></div>
-  <p class="sg-hint">Horario ficticio (ciclo de sábado y domingo). La asistencia la registra el módulo de asistencia que CEPRE ya usa; el portal solo la muestra.</p>`;
+  <p class="sg-hint">${MODO_DEMO ? "Horario ficticio (ciclo de sábado y domingo). " : ""}La asistencia la registra el módulo de asistencia que CEPRE ya usa; el portal solo la muestra.</p>`;
 }
 
 function secAsistencia(p) {
@@ -239,20 +239,47 @@ function vistaLogin() {
   const cuentas = S.cuentas.map((u) => { const p = P(u.pid), e = estadoDe(pctF(p));
     return `<tr><td><button class="lg-fill" data-act="fill" data-v="${u.usuario}">${u.usuario}</button></td><td>${u.clave}</td><td>${esc(u.desc)}<br><span class="sub">${esc(p.nombres)} ${esc(p.apellidos.split(" ")[0])} · ${pct2(pctF(p))} % · ${e.t}</span></td></tr>`; }).join("");
   return `<div class="lg">
-    <form class="lg-card" data-form="login" autocomplete="off">
-      <div class="lg-head">${logo("lg-logo")}<div><span class="sg-title lg-title">Aula Virtual</span><small>CEPRE UNAM · Filial Ilo</small></div></div>
-      <p class="lg-sub">Ingresa con tu usuario del CEPRE</p>
-      <label>Usuario<input name="u" value="${esc(ui.lgU)}" placeholder="Código de postulante" required></label>
-      <label>Contraseña<input name="c" type="password" placeholder="Contraseña" required></label>
-      ${ui.lgErr ? `<p class="lg-err">${esc(ui.lgErr)}</p>` : ""}
-      <button class="lg-btn" type="submit">Ingresar</button>
-    </form>
-    <section class="lg-card lg-acc"><h3>Accesos de prueba</h3>
-      <p class="sub">Datos ficticios (restricción R-06). Pulsa un usuario para completarlo.</p>
-      <table class="kv lg-t"><thead><tr><th>Usuario</th><th>Contraseña</th><th>Caso que muestra</th></tr></thead><tbody>${cuentas}</tbody></table>
-    </section>
-    <p class="lg-foot">Prototipo del Sistema de seguimiento académico del postulante · Análisis y Diseño de Sistemas I · UNAM 2026-II.<br>
-    Hoy funciona con datos ficticios. La vinculación con el Módulo CEPRE se hará con el usuario de prueba, cuando se entregue.</p>
+    <img class="lg-fondo" src="img/fondo-login.svg?v=11" alt="" aria-hidden="true">
+    <div class="lg-col">
+      <form class="lg-card" data-form="login" autocomplete="off">
+        <div class="lg-head">${logo("lg-logo")}
+          <small>Universidad Nacional de Moquegua</small>
+          <h1>Aula Virtual del Postulante</h1>
+          <span class="lg-sede">CEPRE UNAM · Filial Ilo</span></div>
+        ${ui.lgAviso === false ? "" : `<div class="lg-aviso"><button type="button" class="lg-x" data-act="lg-aviso" aria-label="Cerrar aviso">✕</button>
+          <b>¡Importante!</b> Ingresa con tu código de postulante. Aquí ves tu porcentaje de faltas: al 10&nbsp;% recibes una alerta y al 25&nbsp;% pierdes el derecho a rendir el examen.</div>`}
+        <hr>
+        <label>Usuario<input name="u" value="${esc(ui.lgU)}" placeholder="Ingrese su código de postulante" required></label>
+        <label>Clave<span class="lg-clave"><input name="c" type="password" placeholder="••••••••" required><button type="button" data-act="lg-ver" aria-label="Mostrar clave"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zm10 4a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path class="tacha" d="M4 4l16 16"/></svg></button></span></label>
+        ${ui.lgErr ? `<p class="lg-err">${esc(ui.lgErr)}</p>` : ""}
+        <button class="lg-btn" type="submit">Ingresar <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="#26a69a"/><path d="M12 7l1.5 3.2 3.5.4-2.6 2.4.7 3.5-3.1-1.8-3.1 1.8.7-3.5L7 10.6l3.5-.4z" fill="#fff"/></svg></button>
+        <button type="button" class="lg-olvide" data-act="lg-olvide">Olvidé mi contraseña</button>
+      </form>
+      <div class="lg-card lg-mini"><button type="button" class="lg-pill" data-act="lg-reglas">¿Cómo se calcula mi % de faltas?</button></div>
+    </div>
+    <div class="lg-col lg-der">
+      ${MODO_DEMO ? `<section class="lg-card lg-acc"><h3>Accesos de prueba</h3>
+        <p class="sub">Datos ficticios (restricción R-06). Pulsa un usuario para completarlo.</p>
+        <table class="kv lg-t"><thead><tr><th>Usuario</th><th>Contraseña</th><th>Caso que muestra</th></tr></thead><tbody>${cuentas}</tbody></table>
+      </section>` : ""}
+      <section class="lg-card lg-dir"><h2>¿Tienes dudas?</h2>
+        <table><thead><tr><th>Tienes duda sobre...</th><th>Acércate a:</th></tr></thead><tbody>
+          <tr class="lg-dest"><td>¿Tu porcentaje de faltas no coincide con tu asistencia?<br>¿Quieres justificar una falta?<br>¿Cuándo vence tu plazo para justificar?</td>
+            <td>Oficina del CEPRE UNAM, Filial Ilo.<br>Presenta tu FUT con el documento que sustenta la falta, mientras estés entre el 11&nbsp;% y el 25&nbsp;%.</td></tr>
+          <tr><td>¿Cambió tu celular o el de tu apoderado?<br>¿No te llegan las alertas por WhatsApp?</td>
+            <td>Oficina del CEPRE UNAM, Filial Ilo, para actualizar tus datos de contacto.</td></tr>
+          <tr><td>¿Dudas sobre tu horario, tu grupo o tu aula?</td>
+            <td>Coordinación académica del CEPRE.</td></tr>
+          <tr><td>¿No recuerdas tu clave?<br>¿El aula virtual no funciona bien?</td>
+            <td>Oficina del CEPRE UNAM, Filial Ilo, con tu DNI.</td></tr>
+        </tbody></table></section>
+    </div>
+    ${ui.lgModal ? `<div class="lg-modal" data-act="lg-cerrar"><div class="lg-card" role="dialog" aria-label="Cómo se calcula el porcentaje de faltas">
+      <button type="button" class="lg-x" data-act="lg-cerrar" aria-label="Cerrar">✕</button>
+      <h3>¿Cómo se calcula mi % de faltas?</h3>
+      <p>Es el número de faltas entre el total de sesiones del ciclo. Las tardanzas no cuentan como falta y las faltas justificadas tampoco.</p>
+      <ul><li><b>Menos de 10&nbsp;%:</b> asistencia normal.</li><li><b>Al llegar al 10&nbsp;%:</b> recibes una alerta por WhatsApp o SMS (y tu apoderado, si eres menor de edad).</li>
+      <li><b>Entre 11&nbsp;% y 25&nbsp;%:</b> todavía puedes justificar tus faltas con un FUT en la oficina del CEPRE.</li><li><b>Al llegar al 25&nbsp;%:</b> pierdes el derecho a rendir el examen.</li></ul></div></div>` : ""}
   </div>`;
 }
 
@@ -261,7 +288,7 @@ function chip(k, t) { return `<span class="chip chip-${k}">${esc(t)}</span>`; }
 
 function vistaTelefono() {
   const ns = S.notifs.filter((n) => (n.canal === "WhatsApp" || n.canal === "SMS") && n.ref === S.sesion).slice(-40).reverse();
-  return `<div class="phone"><div class="phone-top"><b>${ico("whatsapp")} Mensajes enviados</b><span>alertas de este postulante y su apoderado · simulación</span><button data-act="tel" aria-label="Cerrar">✕</button></div>
+  return `<div class="phone"><div class="phone-top"><b>${ico("whatsapp")} Mensajes enviados</b><span>alertas de este postulante y su apoderado${MODO_DEMO ? " · simulación" : ""}</span><button data-act="tel" aria-label="Cerrar">✕</button></div>
     <div class="bubbles">${ns.length ? ns.map((n) => `<div class="bubble ${n.estado === "fallido" ? "fail" : ""}"><div class="bh"><b>${esc(n.nombre)}</b><span>${esc(n.dest)} · ${esc(n.canal)} · ${esc(n.celular)}</span></div>
       <div>${esc(n.texto)}</div><div class="bt">${fmtH(n.fecha)} ${n.estado === "fallido" ? "· ✕ no entregado" : "· ✓✓"}</div></div>`).join("") : `<p class="empty">Sin mensajes.</p>`}</div></div>`;
 }
@@ -279,6 +306,14 @@ function render() {
   tel.innerHTML = ui.telefono ? vistaTelefono() : "";
   document.querySelector(".wa-fab").style.display = logueado ? "" : "none";
   guardar();
+}
+// Abre o cierra la ventana de ayuda del login sin perder lo que ya se escribió.
+function renderLogin(modal) {
+  const u = document.querySelector('input[name="u"]'), c = document.querySelector('input[name="c"]');
+  const cv = c ? c.value : "", tipo = c ? c.type : "password";
+  if (u) ui.lgU = u.value;
+  ui.lgModal = modal; render();
+  const n = document.querySelector('input[name="c"]'); if (n) { n.value = cv; n.type = tipo; document.querySelector('[data-act="lg-ver"]')?.classList.toggle("on", tipo === "text"); }
 }
 function toast(t) {
   const el = document.getElementById("toast");
@@ -306,6 +341,11 @@ document.addEventListener("click", (ev) => {
   else if (act === "material") { toast(`Material de la semana ${v}: en el sistema real se abre el archivo que subió el docente.`); return; }
   else if (act === "tel") ui.telefono = !ui.telefono;
   else if (act === "ham") { document.body.classList.toggle("side-off"); return; }
+  else if (act === "lg-ver") { const n = document.querySelector('input[name="c"]'); if (n) { n.type = n.type === "password" ? "text" : "password"; b.classList.toggle("on", n.type === "text"); b.setAttribute("aria-label", n.type === "text" ? "Ocultar clave" : "Mostrar clave"); n.focus(); } return; }
+  else if (act === "lg-aviso") { ui.lgAviso = false; b.closest(".lg-aviso")?.remove(); return; }
+  else if (act === "lg-olvide") { toast("Acércate a la oficina del CEPRE UNAM, Filial Ilo, con tu DNI para restablecer tu clave."); return; }
+  else if (act === "lg-reglas") { renderLogin(true); return; }
+  else if (act === "lg-cerrar") { if (ev.target.classList.contains("lg-modal") || ev.target.closest(".lg-x")) renderLogin(false); return; }
   else if (act === "fill") { ui.lgU = v; ui.lgErr = ""; render(); const c = document.querySelector('input[name="c"]'); if (c) { c.value = S.cuentas.find((x) => x.usuario === v).clave; c.focus(); } return; }
   else if (act === "logout") { S.sesion = null; ui.lgErr = ""; ui.telefono = false; }
   else if (act === "demo-off" || act === "demo-on") { const off = act === "demo-off"; document.body.classList.toggle("demo-off", off); try { localStorage.setItem("cepre-demo-off", off ? "1" : ""); } catch (e) { /* sin almacenamiento */ } return; }
@@ -337,6 +377,7 @@ document.addEventListener("input", (ev) => {
   if (k === "verAsisHorario" || k === "soloFaltas") { ui[k] = ev.target.checked; render(); }
 });
 if (!cargar()) nuevoEstado();
+if (MODO_DEMO) document.body.classList.add("con-demo");
 try { if (localStorage.getItem("cepre-demo-off")) document.body.classList.add("demo-off"); } catch (e) { /* sin almacenamiento */ }
 // Enlaces directos (después de ingresar): #cursos, #horarios, #asistencia, #avisos, #datos
 (function () {
