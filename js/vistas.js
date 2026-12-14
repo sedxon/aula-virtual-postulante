@@ -236,8 +236,6 @@ function secDatos(p) {
 
 // ------------------------------------------------------------------ inicio de sesión
 function vistaLogin() {
-  const cuentas = S.cuentas.map((u) => { const p = P(u.pid), e = estadoDe(pctF(p));
-    return `<tr><td><button class="lg-fill" data-act="fill" data-v="${u.usuario}">${u.usuario}</button></td><td>${u.clave}</td><td>${esc(u.desc)}<br><span class="sub">${esc(p.nombres)} ${esc(p.apellidos.split(" ")[0])} · ${pct2(pctF(p))} % · ${e.t}</span></td></tr>`; }).join("");
   return `<div class="lg">
     <img class="lg-fondo" src="img/fondo-login.svg?v=11" alt="" aria-hidden="true">
     <div class="lg-col">
@@ -258,10 +256,6 @@ function vistaLogin() {
       <div class="lg-card lg-mini"><button type="button" class="lg-pill" data-act="lg-reglas">¿Cómo se calcula mi % de faltas?</button></div>
     </div>
     <div class="lg-col lg-der">
-      ${MODO_DEMO ? `<section class="lg-card lg-acc"><h3>Accesos de prueba</h3>
-        <p class="sub">Datos ficticios (restricción R-06). Pulsa un usuario para completarlo.</p>
-        <table class="kv lg-t"><thead><tr><th>Usuario</th><th>Contraseña</th><th>Caso que muestra</th></tr></thead><tbody>${cuentas}</tbody></table>
-      </section>` : ""}
       <section class="lg-card lg-dir"><h2>¿Tienes dudas?</h2>
         <table><thead><tr><th>Tienes duda sobre...</th><th>Acércate a:</th></tr></thead><tbody>
           <tr class="lg-dest"><td>¿Tu porcentaje de faltas no coincide con tu asistencia?<br>¿Quieres justificar una falta?<br>¿Cuándo vence tu plazo para justificar?</td>
