@@ -237,10 +237,10 @@ function secDatos(p) {
 // ------------------------------------------------------------------ inicio de sesión
 function vistaLogin() {
   return `<div class="lg">
-    <img class="lg-fondo" src="img/fondo-login.svg?v=11" alt="" aria-hidden="true">
+    <img class="lg-fondo" src="img/fondo-login.svg?v=12" alt="" aria-hidden="true">
     <div class="lg-col">
       <form class="lg-card" data-form="login" autocomplete="off">
-        <div class="lg-head">${logo("lg-logo")}
+        <div class="lg-head"><img class="lg-logo" src="img/logo-unam-login.png?v=12" alt="UNAM">
           <small>Universidad Nacional de Moquegua</small>
           <h1>Aula Virtual del Postulante</h1>
           <span class="lg-sede">CEPRE UNAM · Filial Ilo</span></div>
